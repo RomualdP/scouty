@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
-import { JwtModule } from '@nestjs/jwt';
+import { JwtModule, JwtService } from '@nestjs/jwt';
 import { PassportModule } from '@nestjs/passport';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 
@@ -17,9 +17,11 @@ import { IUserRepository } from './domain/repositories/user.repository.interface
 // Use Cases
 import { RegisterUserUseCase } from './application/use-cases/register-user.use-case';
 import { LoginUserUseCase } from './application/use-cases/login-user.use-case';
+import { GetCurrentUserUseCase } from './application/use-cases/get-current-user.use-case';
 
 // Controllers
 import { AuthController } from './infrastructure/controllers/auth.controller';
+import { ProfileController } from './infrastructure/controllers/profile.controller';
 
 // Services
 import { PasswordHasherService } from '../shared/infrastructure/password-hasher.service';
@@ -48,7 +50,7 @@ import { JwtStrategy } from '../shared/infrastructure/guards/jwt.strategy';
       inject: [ConfigService],
     }),
   ],
-  controllers: [AuthController],
+  controllers: [AuthController, ProfileController],
   providers: [
     // Repositories
     {
@@ -76,7 +78,7 @@ import { JwtStrategy } from '../shared/infrastructure/guards/jwt.strategy';
       useFactory: (
         userRepository: IUserRepository,
         passwordHasher: IPasswordHasher,
-        jwtService: any,
+        jwtService: JwtService,
       ) => {
         return new LoginUserUseCase(
           userRepository,
@@ -84,7 +86,14 @@ import { JwtStrategy } from '../shared/infrastructure/guards/jwt.strategy';
           jwtService,
         );
       },
-      inject: ['IUserRepository', 'IPasswordHasher', JwtModule],
+      inject: ['IUserRepository', 'IPasswordHasher', JwtService],
+    },
+    {
+      provide: GetCurrentUserUseCase,
+      useFactory: (userRepository: IUserRepository) => {
+        return new GetCurrentUserUseCase(userRepository);
+      },
+      inject: ['IUserRepository'],
     },
     // Strategy
     JwtStrategy,

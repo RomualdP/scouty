@@ -21,10 +21,10 @@ export class ExperienceEntity {
   @Column({ name: 'profile_id', type: 'uuid' })
   profileId: string;
 
-  @Column({ length: 255 })
+  @Column({ type: 'varchar', length: 255 })
   title: string;
 
-  @Column({ length: 255 })
+  @Column({ type: 'varchar', length: 255 })
   company: string;
 
   @Column({ name: 'start_date', type: 'date' })
@@ -36,7 +36,7 @@ export class ExperienceEntity {
   @Column({ type: 'text', nullable: true })
   description: string | null;
 
-  @Column({ name: 'is_current', default: false })
+  @Column({ name: 'is_current', type: 'boolean', default: false })
   isCurrent: boolean;
 
   @CreateDateColumn({ name: 'created_at' })

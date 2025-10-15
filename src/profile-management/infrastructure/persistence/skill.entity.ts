@@ -21,13 +21,13 @@ export class SkillEntity {
   @Column({ name: 'profile_id', type: 'uuid' })
   profileId: string;
 
-  @Column({ length: 100 })
+  @Column({ type: 'varchar', length: 100 })
   name: string;
 
-  @Column({ name: 'endorsement_count', nullable: true })
+  @Column({ name: 'endorsement_count', type: 'int', nullable: true })
   endorsementCount: number | null;
 
-  @Column({ name: 'is_manually_added', default: false })
+  @Column({ name: 'is_manually_added', type: 'boolean', default: false })
   isManuallyAdded: boolean;
 
   @CreateDateColumn({ name: 'created_at' })

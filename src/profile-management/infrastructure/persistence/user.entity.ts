@@ -17,16 +17,16 @@ export class UserEntity {
   @PrimaryGeneratedColumn('uuid')
   id: string;
 
-  @Column({ unique: true, length: 255 })
+  @Column({ type: 'varchar', unique: true, length: 255 })
   email: string;
 
-  @Column({ name: 'password_hash', length: 255 })
+  @Column({ name: 'password_hash', type: 'varchar', length: 255 })
   passwordHash: string;
 
-  @Column({ name: 'first_name', length: 50 })
+  @Column({ name: 'first_name', type: 'varchar', length: 50 })
   firstName: string;
 
-  @Column({ name: 'last_name', length: 50 })
+  @Column({ name: 'last_name', type: 'varchar', length: 50 })
   lastName: string;
 
   @CreateDateColumn({ name: 'created_at' })

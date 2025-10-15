@@ -1,6 +1,11 @@
 import { User } from '../models/user.model';
 
 /**
+ * Token d'injection pour le UserRepository
+ */
+export const USER_REPOSITORY = 'USER_REPOSITORY';
+
+/**
  * User Repository Interface (Domain)
  * Contrat pour la persistance des utilisateurs
  */

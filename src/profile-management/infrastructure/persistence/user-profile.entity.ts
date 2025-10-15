@@ -24,19 +24,19 @@ export class UserProfileEntity {
   @Column({ name: 'user_id', type: 'uuid' })
   userId: string;
 
-  @Column({ name: 'linkedin_url', nullable: true, length: 500 })
+  @Column({ name: 'linkedin_url', type: 'varchar', length: 500, nullable: true })
   linkedInUrl: string | null;
 
-  @Column({ name: 'current_title', nullable: true, length: 255 })
+  @Column({ name: 'current_title', type: 'varchar', length: 255, nullable: true })
   currentTitle: string | null;
 
-  @Column({ nullable: true, length: 255 })
+  @Column({ type: 'varchar', length: 255, nullable: true })
   location: string | null;
 
   @Column({ type: 'text', nullable: true })
   summary: string | null;
 
-  @Column({ name: 'last_synced_at', nullable: true })
+  @Column({ name: 'last_synced_at', type: 'timestamp', nullable: true })
   lastSyncedAt: Date | null;
 
   @CreateDateColumn({ name: 'created_at' })
